@@ -24,7 +24,7 @@ KABUPATEN = {
 }
 
 KELAS_LIST = ["VIP / VVIP", "Kelas 1", "Kelas 2", "Kelas 3", "Intensif", "Isolasi", "Lainnya"]
-MAX_HISTORY = 168  # ~14 hari jika update tiap 2 jam
+MAX_HISTORY = 90  # Simpan tren hingga 90 hari (3 bulan) terakhir
 
 def klasifikasi_kelas(teks_ruang: str) -> str:
     teks = teks_ruang.upper()
@@ -128,7 +128,7 @@ def main():
     wib = timezone(timedelta(hours=7))
     now = datetime.now(wib)
     updated_str = now.strftime("%d %b %Y, %H:%M WIB")
-    short_time = now.strftime("%d/%m %H:%M")
+    today_str = now.strftime("%d/%m/%Y")  # 1 titik per hari
 
     # 1. Simpan data terbaru (data.json)
     output = {
@@ -140,7 +140,7 @@ def main():
     with open("data.json", "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
 
-    # 2. Tambah ke arsip tren (history.json)
+    # 2. Update arsip tren harian (history.json)
     history = []
     if os.path.exists("history.json"):
         try:
@@ -149,8 +149,11 @@ def main():
         except Exception:
             history = []
 
+    # Bersihkan titik lama yang masih berformat jam (mengandung ':')
+    history = [h for h in history if ":" not in h.get("t", "")]
+
     snapshot = {
-        "t": short_time,
+        "t": today_str,
         "rs": {
             r["kode_rs"]: {
                 "tot": r["total_terisi"],
@@ -158,13 +161,19 @@ def main():
             } for r in hasil_rs
         }
     }
-    history.append(snapshot)
-    history = history[-MAX_HISTORY:]  # Jaga ukuran file tetap ringan
+
+    # Jika tanggal hari ini sudah ada, timpa dengan data terbaru. Jika belum, tambahkan baru.
+    if history and history[-1].get("t") == today_str:
+        history[-1] = snapshot
+    else:
+        history.append(snapshot)
+
+    history = history[-MAX_HISTORY:]
 
     with open("history.json", "w", encoding="utf-8") as f:
         json.dump(history, f, ensure_ascii=False)
 
-    print(f"Sukses update {len(hasil_rs)} RS di {len(KABUPATEN)} kabupaten. Total histori: {len(history)} titik.")
+    print(f"Sukses update {len(hasil_rs)} RS di {len(KABUPATEN)} kabupaten. Total histori: {len(history)} hari.")
 
 if __name__ == "__main__":
     main()
