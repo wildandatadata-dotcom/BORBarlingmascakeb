@@ -1,8 +1,9 @@
 {
-  "updated_at": "30 Dec 2026, 08:30 WIB",
+  "updated_at": "30 Dec 2026, 09:02 WIB",
   "kabupaten_list": [
     "Banyumas",
     "Purbalingga",
+    "Banjarnegara",
     "Cilacap",
     "Kebumen",
     "Brebes"
@@ -22,10 +23,10 @@
       "nama_rs": "RS Umum PKU Muhamadiyah Gombong",
       "kabupaten": "Kebumen",
       "total_tt": 343,
-      "total_terisi": 249,
-      "bor": 72.6,
+      "total_terisi": 250,
+      "bor": 72.9,
       "per_kelas": {
-        "VIP / VVIP": 11,
+        "VIP / VVIP": 12,
         "Kelas 1": 24,
         "Kelas 2": 44,
         "Kelas 3": 136,
@@ -48,6 +49,23 @@
         "Kelas 3": 129,
         "Intensif": 36,
         "Isolasi": 13,
+        "Lainnya": 0
+      }
+    },
+    {
+      "kode_rs": "3304010",
+      "nama_rs": "RS Umum Daerah Hj. Anna Lasmanah Banjarnegara",
+      "kabupaten": "Banjarnegara",
+      "total_tt": 291,
+      "total_terisi": 196,
+      "bor": 67.4,
+      "per_kelas": {
+        "VIP / VVIP": 20,
+        "Kelas 1": 9,
+        "Kelas 2": 21,
+        "Kelas 3": 135,
+        "Intensif": 0,
+        "Isolasi": 11,
         "Lainnya": 0
       }
     },
@@ -116,6 +134,23 @@
         "Kelas 3": 82,
         "Intensif": 0,
         "Isolasi": 0,
+        "Lainnya": 0
+      }
+    },
+    {
+      "kode_rs": "3304032",
+      "nama_rs": "RS Umum Islam Banjarnegara",
+      "kabupaten": "Banjarnegara",
+      "total_tt": 145,
+      "total_terisi": 112,
+      "bor": 77.2,
+      "per_kelas": {
+        "VIP / VVIP": 7,
+        "Kelas 1": 41,
+        "Kelas 2": 22,
+        "Kelas 3": 33,
+        "Intensif": 4,
+        "Isolasi": 5,
         "Lainnya": 0
       }
     },
@@ -426,6 +461,23 @@
       }
     },
     {
+      "kode_rs": "3304021",
+      "nama_rs": "RS Umum Emmanuel",
+      "kabupaten": "Banjarnegara",
+      "total_tt": 31,
+      "total_terisi": 20,
+      "bor": 64.5,
+      "per_kelas": {
+        "VIP / VVIP": 0,
+        "Kelas 1": 10,
+        "Kelas 2": 4,
+        "Kelas 3": 6,
+        "Intensif": 0,
+        "Isolasi": 0,
+        "Lainnya": 0
+      }
+    },
+    {
       "kode_rs": "3302121",
       "nama_rs": "RS Umum PKU Muhammadiyah Amanah Sumpiuh",
       "kabupaten": "Banyumas",
@@ -472,6 +524,23 @@
         "Kelas 2": 0,
         "Kelas 3": 0,
         "Intensif": 0,
+        "Isolasi": 0,
+        "Lainnya": 0
+      }
+    },
+    {
+      "kode_rs": "3303116",
+      "nama_rs": "RSIA Mitra Permata Husada Purbalinga",
+      "kabupaten": "Purbalingga",
+      "total_tt": 25,
+      "total_terisi": 1,
+      "bor": 4.0,
+      "per_kelas": {
+        "VIP / VVIP": 0,
+        "Kelas 1": 0,
+        "Kelas 2": 0,
+        "Kelas 3": 0,
+        "Intensif": 1,
         "Isolasi": 0,
         "Lainnya": 0
       }
