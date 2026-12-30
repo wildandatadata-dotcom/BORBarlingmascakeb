@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Intelligence Dashboard v2 — BOR 5 Kabupaten</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+  <div class="max-w-7xl mx-auto px-4 py-8">
+    <!-- Header -->
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+      <div>
+        <h1 class="text-2xl font-bold text-slate-900">🏥 Intelligence Dashboard BOR Lintas Kabupaten</h1>
+        <p class="text-sm text-slate-500 mt-1">Banyumas · Purbalingga · Cilacap · Kebumen · Brebes (Sumber: SIRANAP Kemenkes RI)</p>
+      </div>
+      <span id="updatedBadge" class="text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1.5 rounded-full self-start md:self-auto">
+        Memuat data...
+      </span>
+    </div>
+
+    <!-- Filter Kabupaten -->
+    <div id="kabFilter" class="flex flex-wrap gap-2 mb-6"></div>
+
+    <!-- KPI Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+      <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+        <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Kapasitas TT</div>
+        <div id="kpiTT" class="text-3xl font-bold text-slate-900 mt-1">-</div>
+      </div>
+      <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+        <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Estimasi Pasien Ranap</div>
+        <div id="kpiPasien" class="text-3xl font-bold text-blue-600 mt-1">-</div>
+      </div>
+      <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+        <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Rata-rata BOR Area</div>
+        <div id="kpiBor" class="text-3xl font-bold text-emerald-600 mt-1">-</div>
+      </div>
+    </div>
+
+    <!-- Grafik Tren Pasien per Kelas -->
+    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm mb-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="font-semibold text-slate-800">📈 Tren Jumlah Pasien per Kelas</h2>
+          <p class="text-xs text-slate-400">Pilih rumah sakit di samping atau klik baris RS pada tabel di bawah</p>
+        </div>
+        <select id="rsSelect" class="text-sm px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 max-w-xs w-full"></select>
+      </div>
+      <div class="relative h-72 w-full">
+        <canvas id="trendChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Tabel Data -->
+    <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="p-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <h2 class="font-semibold text-slate-800">Jumlah Pasien Terisi per Kelas</h2>
+        <input id="searchInput" type="text" placeholder="Cari nama rumah sakit..."
+          class="text-sm px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 w-full sm:w-64" />
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-left">
+          <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+            <tr id="tableHead"></tr>
+          </thead>
+          <tbody id="tableBody" class="divide-y divide-slate-100">
+            <tr><td class="p-6 text-center text-slate-400">Menunggu data dari bot GitHub Actions...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let allHospitals = [];
+    let kelasList = [];
+    let historyData = [];
+    let selectedKab = "Semua";
+    let chartInstance = null;
+
+    const COLORS = {
+      "VIP / VVIP": "#8b5cf6",
+      "Kelas 1": "#2563eb",
+      "Kelas 2": "#0ea5e9",
+      "Kelas 3": "#10b981",
+      "Intensif": "#ef4444",
+      "Isolasi": "#f59e0b",
+      "Lainnya": "#94a3b8"
+    };
+
+    function getFilteredHospitals() {
+      const q = document.getElementById("searchInput").value.toLowerCase();
+      return allHospitals.filter(r =>
+        (selectedKab === "Semua" || r.kabupaten === selectedKab) &&
+        r.nama_rs.toLowerCase().includes(q)
+      );
+    }
+
+    function updateKPI(list) {
+      const totalTT = list.reduce((s, r) => s + r.total_tt, 0);
+      const totalPasien = list.reduce((s, r) => s + r.total_terisi, 0);
+      const avgBor = totalTT > 0 ? ((totalPasien / totalTT) * 100).toFixed(1) : "0.0";
+      document.getElementById("kpiTT").textContent = totalTT.toLocaleString("id-ID");
+      document.getElementById("kpiPasien").textContent = totalPasien.toLocaleString("id-ID");
+      document.getElementById("kpiBor").textContent = `${avgBor}%`;
+    }
+
+    function renderKabButtons(kabList) {
+      const container = document.getElementById("kabFilter");
+      const items = ["Semua", ...kabList];
+      container.innerHTML = items.map(kab => {
+        const active = kab === selectedKab
+          ? "bg-blue-600 text-white border-blue-600"
+          : "bg-white text-slate-600 border-slate-300 hover:bg-slate-100";
+        return `<button onclick="setKab('${kab}')" class="px-3.5 py-1.5 text-xs font-medium rounded-full border transition ${active}">${kab}</button>`;
+      }).join("");
+    }
+
+    window.setKab = function(kab) {
+      selectedKab = kab;
+      renderAll();
+    };
+
+    window.selectHospitalForChart = function(kodeRs) {
+      document.getElementById("rsSelect").value = kodeRs;
+      renderChart(kodeRs);
+      document.getElementById("trendChart").scrollIntoView({ behavior: "smooth", block: "center" });
+    };
+
+    function renderTable(list) {
+      const thead = document.getElementById("tableHead");
+      const tbody = document.getElementById("tableBody");
+
+      thead.innerHTML = `
+        <th class="px-4 py-3">Rumah Sakit</th>
+        <th class="px-3 py-3">Kabupaten</th>
+        ${kelasList.map(k => `<th class="px-3 py-3 text-right">${k}</th>`).join("")}
+        <th class="px-4 py-3 text-right font-bold">Total Pasien</th>
+        <th class="px-4 py-3 text-right">BOR</th>
+      `;
+
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="${kelasList.length + 4}" class="p-6 text-center text-slate-400">Tidak ada rumah sakit yang cocok.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(rs => {
+        const borColor = rs.bor >= 80 ? "bg-rose-100 text-rose-700" : rs.bor >= 60 ? "bg-amber-100 text-amber-700" : "bg-emerald-100 text-emerald-700";
+        return `
+          <tr onclick="selectHospitalForChart('${rs.kode_rs}')" class="hover:bg-blue-50/50 cursor-pointer transition">
+            <td class="px-4 py-3 font-medium text-slate-900">${rs.nama_rs}</td>
+            <td class="px-3 py-3"><span class="text-xs px-2 py-0.5 rounded bg-slate-100 text-slate-600">${rs.kabupaten}</span></td>
+            ${kelasList.map(k => `<td class="px-3 py-3 text-right text-slate-600">${rs.per_kelas[k] || 0}</td>`).join("")}
+            <td class="px-4 py-3 text-right font-bold text-slate-900">${rs.total_terisi} <span class="text-xs font-normal text-slate-400">/ ${rs.total_tt}</span></td>
+            <td class="px-4 py-3 text-right"><span class="px-2 py-1 rounded-md text-xs font-semibold ${borColor}">${rs.bor}%</span></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderChart(kodeRs) {
+      const ctx = document.getElementById("trendChart").getContext("2d");
+      const labels = historyData.map(h => h.t);
+
+      const datasets = kelasList.map(kelas => ({
+        label: kelas,
+        data: historyData.map(h => (h.rs[kodeRs] && h.rs[kodeRs].k[kelas]) ? h.rs[kodeRs].k[kelas] : 0),
+        borderColor: COLORS[kelas] || "#64748b",
+        backgroundColor: COLORS[kelas] || "#64748b",
+        tension: 0.3,
+        borderWidth: 2,
+        pointRadius: 3
+      }));
+
+      if (chartInstance) chartInstance.destroy();
+      chartInstance = new Chart(ctx, {
+        type: "line",
+        data: { labels, datasets },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: "index", intersect: false },
+          plugins: { legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } } },
+          scales: { y: { beginAtZero: true, title: { display: true, text: "Jumlah Pasien" } } }
+        }
+      });
+    }
+
+    function renderAll() {
+      const list = getFilteredHospitals();
+      renderKabButtons([...new Set(allHospitals.map(r => r.kabupaten))]);
+      updateKPI(list);
+      renderTable(list);
+    }
+
+    async function loadData() {
+      try {
+        const [resData, resHist] = await Promise.all([
+          fetch(`./data.json?t=${Date.now()}`),
+          fetch(`./history.json?t=${Date.now()}`)
+        ]);
+        if (!resData.ok) throw new Error("data.json belum ada");
+
+        const data = await resData.json();
+        historyData = resHist.ok ? await resHist.json() : [];
+
+        allHospitals = data.hospitals || [];
+        kelasList = data.kelas_list || [];
+
+        document.getElementById("updatedBadge").textContent = `Update: ${data.updated_at}`;
+
+        const rsSelect = document.getElementById("rsSelect");
+        rsSelect.innerHTML = allHospitals.map(r =>
+          `<option value="${r.kode_rs}">${r.nama_rs} (${r.kabupaten})</option>`
+        ).join("");
+
+        rsSelect.addEventListener("change", (e) => renderChart(e.target.value));
+        document.getElementById("searchInput").addEventListener("input", renderAll);
+
+        renderAll();
+        if (allHospitals.length) renderChart(allHospitals[0].kode_rs);
+      } catch (err) {
+        document.getElementById("updatedBadge").textContent = "Menunggu update pertama";
+      }
+    }
+
+    loadData();
+  </script>
+</body>
+</html>
