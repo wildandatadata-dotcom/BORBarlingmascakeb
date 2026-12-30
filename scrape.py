@@ -17,6 +17,7 @@ HEADERS = {
 KABUPATEN = {
     "3302": "Banyumas",
     "3303": "Purbalingga",
+    "3304": "Banjarnegara",
     "3301": "Cilacap",
     "3305": "Kebumen",
     "3329": "Brebes",
