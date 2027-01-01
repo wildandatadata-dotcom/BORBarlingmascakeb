@@ -1,5 +1,5 @@
 {
-  "updated_at": "01 Jan 2027, 23:46 WIB",
+  "updated_at": "02 Jan 2027, 06:48 WIB",
   "kabupaten_list": [
     "Banyumas",
     "Purbalingga",
@@ -19,36 +19,36 @@
   ],
   "hospitals": [
     {
-      "kode_rs": "3305103",
-      "nama_rs": "RS Umum PKU Muhammadiyah Sruweng",
-      "kabupaten": "Kebumen",
-      "total_tt": 271,
-      "total_terisi": 216,
-      "bor": 79.7,
-      "per_kelas": {
-        "VIP / VVIP": 3,
-        "Kelas 1": 11,
-        "Kelas 2": 31,
-        "Kelas 3": 134,
-        "Intensif": 0,
-        "Isolasi": 37,
-        "Lainnya": 0
-      }
-    },
-    {
       "kode_rs": "3305066",
       "nama_rs": "RS Umum PKU Muhamadiyah Gombong",
       "kabupaten": "Kebumen",
       "total_tt": 343,
-      "total_terisi": 209,
-      "bor": 60.9,
+      "total_terisi": 236,
+      "bor": 68.8,
       "per_kelas": {
-        "VIP / VVIP": 11,
-        "Kelas 1": 20,
-        "Kelas 2": 31,
-        "Kelas 3": 112,
+        "VIP / VVIP": 14,
+        "Kelas 1": 26,
+        "Kelas 2": 36,
+        "Kelas 3": 124,
         "Intensif": 23,
-        "Isolasi": 12,
+        "Isolasi": 13,
+        "Lainnya": 0
+      }
+    },
+    {
+      "kode_rs": "3305103",
+      "nama_rs": "RS Umum PKU Muhammadiyah Sruweng",
+      "kabupaten": "Kebumen",
+      "total_tt": 271,
+      "total_terisi": 220,
+      "bor": 81.2,
+      "per_kelas": {
+        "VIP / VVIP": 3,
+        "Kelas 1": 11,
+        "Kelas 2": 32,
+        "Kelas 3": 137,
+        "Intensif": 0,
+        "Isolasi": 37,
         "Lainnya": 0
       }
     },
@@ -57,15 +57,15 @@
       "nama_rs": "RS umum Daerah Banyumas",
       "kabupaten": "Banyumas",
       "total_tt": 371,
-      "total_terisi": 182,
-      "bor": 49.1,
+      "total_terisi": 189,
+      "bor": 50.9,
       "per_kelas": {
         "VIP / VVIP": 4,
-        "Kelas 1": 14,
-        "Kelas 2": 20,
-        "Kelas 3": 105,
+        "Kelas 1": 16,
+        "Kelas 2": 21,
+        "Kelas 3": 108,
         "Intensif": 29,
-        "Isolasi": 10,
+        "Isolasi": 11,
         "Lainnya": 0
       }
     },
@@ -74,13 +74,13 @@
       "nama_rs": "RS Umum Daerah dr. Soedirman Kabupaten Kebumen",
       "kabupaten": "Kebumen",
       "total_tt": 258,
-      "total_terisi": 146,
-      "bor": 56.6,
+      "total_terisi": 148,
+      "bor": 57.4,
       "per_kelas": {
         "VIP / VVIP": 6,
-        "Kelas 1": 21,
+        "Kelas 1": 22,
         "Kelas 2": 10,
-        "Kelas 3": 91,
+        "Kelas 3": 92,
         "Intensif": 13,
         "Isolasi": 5,
         "Lainnya": 0
@@ -91,14 +91,14 @@
       "nama_rs": "RS Umum Daerah dr. R. Goeteng Taroenadibrata",
       "kabupaten": "Purbalingga",
       "total_tt": 226,
-      "total_terisi": 141,
-      "bor": 62.4,
+      "total_terisi": 142,
+      "bor": 62.8,
       "per_kelas": {
-        "VIP / VVIP": 8,
-        "Kelas 1": 26,
-        "Kelas 2": 27,
-        "Kelas 3": 65,
-        "Intensif": 15,
+        "VIP / VVIP": 9,
+        "Kelas 1": 25,
+        "Kelas 2": 26,
+        "Kelas 3": 66,
+        "Intensif": 16,
         "Isolasi": 0,
         "Lainnya": 0
       }
@@ -118,40 +118,6 @@
         "Intensif": 0,
         "Isolasi": 0,
         "Lainnya": 0
-      }
-    },
-    {
-      "kode_rs": "3304032",
-      "nama_rs": "RS Umum Islam Banjarnegara",
-      "kabupaten": "Banjarnegara",
-      "total_tt": 172,
-      "total_terisi": 109,
-      "bor": 63.4,
-      "per_kelas": {
-        "VIP / VVIP": 10,
-        "Kelas 1": 35,
-        "Kelas 2": 8,
-        "Kelas 3": 30,
-        "Intensif": 9,
-        "Isolasi": 15,
-        "Lainnya": 2
-      }
-    },
-    {
-      "kode_rs": "3305023",
-      "nama_rs": "RS Umum Permata Medika Kebumen",
-      "kabupaten": "Kebumen",
-      "total_tt": 155,
-      "total_terisi": 104,
-      "bor": 67.1,
-      "per_kelas": {
-        "VIP / VVIP": 5,
-        "Kelas 1": 8,
-        "Kelas 2": 14,
-        "Kelas 3": 58,
-        "Intensif": 5,
-        "Isolasi": 11,
-        "Lainnya": 3
       }
     },
     {
@@ -176,49 +142,15 @@
       "nama_rs": "RS Hermina Purwokerto",
       "kabupaten": "Banyumas",
       "total_tt": 152,
-      "total_terisi": 100,
-      "bor": 65.8,
-      "per_kelas": {
-        "VIP / VVIP": 8,
-        "Kelas 1": 21,
-        "Kelas 2": 20,
-        "Kelas 3": 27,
-        "Intensif": 22,
-        "Isolasi": 2,
-        "Lainnya": 0
-      }
-    },
-    {
-      "kode_rs": "3301073",
-      "nama_rs": "RS Umum Islam Fatimah",
-      "kabupaten": "Cilacap",
-      "total_tt": 199,
       "total_terisi": 93,
-      "bor": 46.7,
-      "per_kelas": {
-        "VIP / VVIP": 12,
-        "Kelas 1": 23,
-        "Kelas 2": 9,
-        "Kelas 3": 38,
-        "Intensif": 7,
-        "Isolasi": 4,
-        "Lainnya": 0
-      }
-    },
-    {
-      "kode_rs": "3305033",
-      "nama_rs": "RS Umum Palang Biru Gombong",
-      "kabupaten": "Kebumen",
-      "total_tt": 138,
-      "total_terisi": 90,
-      "bor": 65.2,
+      "bor": 61.2,
       "per_kelas": {
         "VIP / VVIP": 6,
-        "Kelas 1": 6,
-        "Kelas 2": 19,
-        "Kelas 3": 45,
-        "Intensif": 9,
-        "Isolasi": 5,
+        "Kelas 1": 17,
+        "Kelas 2": 20,
+        "Kelas 3": 26,
+        "Intensif": 22,
+        "Isolasi": 2,
         "Lainnya": 0
       }
     },
@@ -240,18 +172,18 @@
       }
     },
     {
-      "kode_rs": "3329125",
-      "nama_rs": "RS Umum Daerah Ir. Soekarno Kab. Brebes",
-      "kabupaten": "Brebes",
-      "total_tt": 116,
-      "total_terisi": 76,
-      "bor": 65.5,
+      "kode_rs": "3303075",
+      "nama_rs": "RS Umum Harapan Ibu",
+      "kabupaten": "Purbalingga",
+      "total_tt": 124,
+      "total_terisi": 79,
+      "bor": 63.7,
       "per_kelas": {
-        "VIP / VVIP": 0,
-        "Kelas 1": 5,
-        "Kelas 2": 4,
-        "Kelas 3": 58,
-        "Intensif": 4,
+        "VIP / VVIP": 10,
+        "Kelas 1": 10,
+        "Kelas 2": 13,
+        "Kelas 3": 35,
+        "Intensif": 6,
         "Isolasi": 5,
         "Lainnya": 0
       }
@@ -261,49 +193,32 @@
       "nama_rs": "RS Umum PKU Muhammdiyah Aghisna Kroya",
       "kabupaten": "Cilacap",
       "total_tt": 180,
-      "total_terisi": 74,
-      "bor": 41.1,
+      "total_terisi": 76,
+      "bor": 42.2,
       "per_kelas": {
         "VIP / VVIP": 3,
         "Kelas 1": 9,
-        "Kelas 2": 10,
-        "Kelas 3": 50,
+        "Kelas 2": 11,
+        "Kelas 3": 51,
         "Intensif": 1,
         "Isolasi": 1,
         "Lainnya": 0
       }
     },
     {
-      "kode_rs": "3303075",
-      "nama_rs": "RS Umum Harapan Ibu",
-      "kabupaten": "Purbalingga",
-      "total_tt": 124,
-      "total_terisi": 71,
-      "bor": 57.3,
+      "kode_rs": "3329125",
+      "nama_rs": "RS Umum Daerah Ir. Soekarno Kab. Brebes",
+      "kabupaten": "Brebes",
+      "total_tt": 116,
+      "total_terisi": 75,
+      "bor": 64.7,
       "per_kelas": {
-        "VIP / VVIP": 9,
-        "Kelas 1": 8,
-        "Kelas 2": 14,
-        "Kelas 3": 32,
-        "Intensif": 3,
+        "VIP / VVIP": 0,
+        "Kelas 1": 3,
+        "Kelas 2": 5,
+        "Kelas 3": 58,
+        "Intensif": 4,
         "Isolasi": 5,
-        "Lainnya": 0
-      }
-    },
-    {
-      "kode_rs": "3301036",
-      "nama_rs": "RS Umum Pertamina Cilacap",
-      "kabupaten": "Cilacap",
-      "total_tt": 107,
-      "total_terisi": 43,
-      "bor": 40.2,
-      "per_kelas": {
-        "VIP / VVIP": 4,
-        "Kelas 1": 6,
-        "Kelas 2": 7,
-        "Kelas 3": 17,
-        "Intensif": 7,
-        "Isolasi": 2,
         "Lainnya": 0
       }
     },
@@ -312,13 +227,13 @@
       "nama_rs": "RS Umum Nirmala",
       "kabupaten": "Purbalingga",
       "total_tt": 97,
-      "total_terisi": 42,
-      "bor": 43.3,
+      "total_terisi": 43,
+      "bor": 44.3,
       "per_kelas": {
-        "VIP / VVIP": 2,
+        "VIP / VVIP": 1,
         "Kelas 1": 2,
-        "Kelas 2": 5,
-        "Kelas 3": 32,
+        "Kelas 2": 6,
+        "Kelas 3": 33,
         "Intensif": 0,
         "Isolasi": 1,
         "Lainnya": 0
@@ -329,49 +244,15 @@
       "nama_rs": "RS Umum Daerah Panti Nugroho",
       "kabupaten": "Purbalingga",
       "total_tt": 100,
-      "total_terisi": 38,
-      "bor": 38.0,
+      "total_terisi": 43,
+      "bor": 43.0,
       "per_kelas": {
         "VIP / VVIP": 4,
-        "Kelas 1": 7,
-        "Kelas 2": 7,
-        "Kelas 3": 20,
-        "Intensif": 0,
-        "Isolasi": 0,
-        "Lainnya": 0
-      }
-    },
-    {
-      "kode_rs": "3305114",
-      "nama_rs": "RS Umum Purwogondo",
-      "kabupaten": "Kebumen",
-      "total_tt": 72,
-      "total_terisi": 38,
-      "bor": 52.8,
-      "per_kelas": {
-        "VIP / VVIP": 2,
-        "Kelas 1": 5,
-        "Kelas 2": 3,
-        "Kelas 3": 25,
-        "Intensif": 1,
-        "Isolasi": 2,
-        "Lainnya": 0
-      }
-    },
-    {
-      "kode_rs": "3302052",
-      "nama_rs": "RS Khusus Orthopaedi Purwokerto",
-      "kabupaten": "Banyumas",
-      "total_tt": 38,
-      "total_terisi": 35,
-      "bor": 92.1,
-      "per_kelas": {
-        "VIP / VVIP": 6,
-        "Kelas 1": 4,
-        "Kelas 2": 6,
-        "Kelas 3": 14,
-        "Intensif": 1,
-        "Isolasi": 4,
+        "Kelas 1": 8,
+        "Kelas 2": 9,
+        "Kelas 3": 19,
+        "Intensif": 2,
+        "Isolasi": 1,
         "Lainnya": 0
       }
     },
@@ -380,13 +261,13 @@
       "nama_rs": "RS Umum Medika Lestari Banyumas",
       "kabupaten": "Banyumas",
       "total_tt": 70,
-      "total_terisi": 32,
-      "bor": 45.7,
+      "total_terisi": 33,
+      "bor": 47.1,
       "per_kelas": {
         "VIP / VVIP": 0,
         "Kelas 1": 4,
         "Kelas 2": 5,
-        "Kelas 3": 20,
+        "Kelas 3": 21,
         "Intensif": 1,
         "Isolasi": 2,
         "Lainnya": 0
@@ -396,85 +277,17 @@
       "kode_rs": "3302132",
       "nama_rs": "RS Umum Islam Purwokerto",
       "kabupaten": "Banyumas",
-      "total_tt": 77,
-      "total_terisi": 31,
-      "bor": 40.3,
-      "per_kelas": {
-        "VIP / VVIP": 0,
-        "Kelas 1": 4,
-        "Kelas 2": 5,
-        "Kelas 3": 15,
-        "Intensif": 2,
-        "Isolasi": 1,
-        "Lainnya": 4
-      }
-    },
-    {
-      "kode_rs": "3329108",
-      "nama_rs": "RS Umum Allam Medica Bumiayu",
-      "kabupaten": "Brebes",
-      "total_tt": 62,
-      "total_terisi": 29,
-      "bor": 46.8,
-      "per_kelas": {
-        "VIP / VVIP": 0,
-        "Kelas 1": 5,
-        "Kelas 2": 0,
-        "Kelas 3": 22,
-        "Intensif": 1,
-        "Isolasi": 0,
-        "Lainnya": 1
-      }
-    },
-    {
-      "kode_rs": "3329045",
-      "nama_rs": "RS Umum Siti Asiyah",
-      "kabupaten": "Brebes",
-      "total_tt": 50,
-      "total_terisi": 26,
-      "bor": 52.0,
+      "total_tt": 70,
+      "total_terisi": 28,
+      "bor": 40.0,
       "per_kelas": {
         "VIP / VVIP": 1,
-        "Kelas 1": 2,
-        "Kelas 2": 10,
-        "Kelas 3": 12,
+        "Kelas 1": 6,
+        "Kelas 2": 5,
+        "Kelas 3": 10,
         "Intensif": 1,
-        "Isolasi": 0,
-        "Lainnya": 0
-      }
-    },
-    {
-      "kode_rs": "3302041",
-      "nama_rs": "RS Umum ST. Elisabeth Purwokerto",
-      "kabupaten": "Banyumas",
-      "total_tt": 108,
-      "total_terisi": 23,
-      "bor": 21.3,
-      "per_kelas": {
-        "VIP / VVIP": 3,
-        "Kelas 1": 1,
-        "Kelas 2": 10,
-        "Kelas 3": 7,
-        "Intensif": 0,
-        "Isolasi": 2,
-        "Lainnya": 0
-      }
-    },
-    {
-      "kode_rs": "3302165",
-      "nama_rs": "RS Umum Ananda Purwokerto",
-      "kabupaten": "Banyumas",
-      "total_tt": 88,
-      "total_terisi": 20,
-      "bor": 22.7,
-      "per_kelas": {
-        "VIP / VVIP": 6,
-        "Kelas 1": 0,
-        "Kelas 2": 4,
-        "Kelas 3": 5,
-        "Intensif": 2,
-        "Isolasi": 3,
-        "Lainnya": 0
+        "Isolasi": 1,
+        "Lainnya": 4
       }
     },
     {
@@ -482,32 +295,15 @@
       "nama_rs": "RS Umum PKU Muhammadiyah Amanah Sumpiuh",
       "kabupaten": "Banyumas",
       "total_tt": 38,
-      "total_terisi": 11,
-      "bor": 28.9,
+      "total_terisi": 12,
+      "bor": 31.6,
       "per_kelas": {
         "VIP / VVIP": 2,
         "Kelas 1": 0,
         "Kelas 2": 0,
         "Kelas 3": 0,
-        "Intensif": 4,
+        "Intensif": 5,
         "Isolasi": 5,
-        "Lainnya": 0
-      }
-    },
-    {
-      "kode_rs": "3302225",
-      "nama_rs": "RS Khusus Bedah Mitra Ariva",
-      "kabupaten": "Banyumas",
-      "total_tt": 26,
-      "total_terisi": 9,
-      "bor": 34.6,
-      "per_kelas": {
-        "VIP / VVIP": 0,
-        "Kelas 1": 2,
-        "Kelas 2": 2,
-        "Kelas 3": 5,
-        "Intensif": 0,
-        "Isolasi": 0,
         "Lainnya": 0
       }
     },
@@ -519,12 +315,12 @@
       "total_terisi": 9,
       "bor": 28.1,
       "per_kelas": {
-        "VIP / VVIP": 1,
+        "VIP / VVIP": 0,
         "Kelas 1": 0,
         "Kelas 2": 0,
         "Kelas 3": 0,
         "Intensif": 6,
-        "Isolasi": 2,
+        "Isolasi": 3,
         "Lainnya": 0
       }
     },
